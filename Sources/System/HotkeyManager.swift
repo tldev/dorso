@@ -1,12 +1,18 @@
 import AppKit
 import Carbon.HIToolbox
 
-/// Manages global keyboard shortcut registration using Carbon API
+/// Manages one global keyboard shortcut registration using Carbon API
 final class HotkeyManager {
 
+    /// Distinguishes this manager's hotkey from the others registered by the app.
+    private let id: UInt32
     private var carbonHotKeyRef: EventHotKeyRef?
     private var carbonEventHandler: EventHandlerRef?
-    private var onToggle: (() -> Void)?
+    private var onPress: (() -> Void)?
+
+    init(id: UInt32) {
+        self.id = id
+    }
 
     var isEnabled: Bool = true {
         didSet {
@@ -28,10 +34,10 @@ final class HotkeyManager {
 
     // MARK: - Public API
 
-    func configure(enabled: Bool, shortcut: KeyboardShortcut, onToggle: @escaping () -> Void) {
+    func configure(enabled: Bool, shortcut: KeyboardShortcut, onPress: @escaping () -> Void) {
         self.isEnabled = enabled
         self.shortcut = shortcut
-        self.onToggle = onToggle
+        self.onPress = onPress
 
         if enabled {
             register()
@@ -47,7 +53,7 @@ final class HotkeyManager {
 
         var hotKeyID = EventHotKeyID()
         hotKeyID.signature = OSType(0x504F_5354)  // "POST"
-        hotKeyID.id = 1
+        hotKeyID.id = id
 
         if carbonEventHandler == nil {
             var eventType = EventTypeSpec(
@@ -60,11 +66,28 @@ final class HotkeyManager {
 
             let status = InstallEventHandler(
                 GetApplicationEventTarget(),
-                { (_, _, refcon) -> OSStatus in
-                    guard let refcon = refcon else { return noErr }
+                { (_, event, refcon) -> OSStatus in
+                    guard let event, let refcon else { return OSStatus(eventNotHandledErr) }
                     let manager = Unmanaged<HotkeyManager>.fromOpaque(refcon).takeUnretainedValue()
+
+                    // Every manager's handler sees every hotkey press, so pass
+                    // on the ones that belong to another manager.
+                    var pressedID = EventHotKeyID()
+                    let status = GetEventParameter(
+                        event,
+                        EventParamName(kEventParamDirectObject),
+                        EventParamType(typeEventHotKeyID),
+                        nil,
+                        MemoryLayout<EventHotKeyID>.size,
+                        nil,
+                        &pressedID
+                    )
+                    guard status == noErr, pressedID.id == manager.id else {
+                        return OSStatus(eventNotHandledErr)
+                    }
+
                     DispatchQueue.main.async {
-                        manager.onToggle?()
+                        manager.onPress?()
                     }
                     return noErr
                 },

@@ -173,9 +173,11 @@
 "settings.pauseOnBattery.help" = "使用电池时自动暂停以省电";
 "settings.fullScreenOverlay" = "全屏覆盖";
 "settings.fullScreenOverlay.help" = "将效果延伸至程序坞和菜单栏";
-"settings.shortcut" = "快捷键";
+"settings.shortcut.toggle" = "开关快捷键";
 "settings.shortcut.help" = "用于开关 Dorso 的全局快捷键。点击输入框，然后按下您想要的组合键。";
 "settings.shortcut.press" = "请按...";
+"settings.shortcut.recalibrate" = "重新校准快捷键";
+"settings.shortcut.recalibrate.help" = "用于开始重新校准的全局快捷键。点击输入框，然后按下您想要的组合键。";
 "settings.compatibilityMode" = "兼容模式";
 "settings.compatibilityMode.help" = "如果模糊效果未显示，请启用此选项";
 "settings.viewOnGitHub" = "在 GitHub 上查看";

@@ -24,6 +24,7 @@ final class MenuBarManagerHeadlessTests: XCTestCase {
         manager.updatePauseState(canPause: false, isTimedPause: true)
         manager.updateDeskEnabled(false)
         manager.updateShortcut(enabled: true, shortcut: .defaultShortcut)
+        manager.updateRecalibrateShortcut(enabled: true, shortcut: .defaultRecalibrateShortcut)
     }
 
     func testUpdateStatusSetsStatusMenuItemTitle() {
@@ -161,6 +162,26 @@ final class MenuBarManagerHeadlessTests: XCTestCase {
         manager.updateShortcut(enabled: false, shortcut: shortcut)
         XCTAssertEqual(menu.items[ItemIndex.enabled].keyEquivalent, "")
         XCTAssertEqual(menu.items[ItemIndex.enabled].keyEquivalentModifierMask, [])
+    }
+
+    func testRecalibrateHasNoKeyEquivalentUntilShortcutApplied() {
+        let manager = MenuBarManager()
+        let menu = manager.makeMenu()
+        XCTAssertEqual(menu.items[ItemIndex.recalibrate].keyEquivalent, "")
+    }
+
+    func testUpdateRecalibrateShortcutAppliesAndClearsKeyEquivalent() {
+        let manager = MenuBarManager()
+        let menu = manager.makeMenu()
+        let shortcut = KeyboardShortcut.defaultRecalibrateShortcut
+
+        manager.updateRecalibrateShortcut(enabled: true, shortcut: shortcut)
+        XCTAssertEqual(menu.items[ItemIndex.recalibrate].keyEquivalent, "r")
+        XCTAssertEqual(menu.items[ItemIndex.recalibrate].keyEquivalentModifierMask, [.control, .option])
+
+        manager.updateRecalibrateShortcut(enabled: false, shortcut: shortcut)
+        XCTAssertEqual(menu.items[ItemIndex.recalibrate].keyEquivalent, "")
+        XCTAssertEqual(menu.items[ItemIndex.recalibrate].keyEquivalentModifierMask, [])
     }
 
     func testEveryMenuBarIconResolvesToAnImage() {

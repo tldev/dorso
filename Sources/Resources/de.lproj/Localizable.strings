@@ -173,9 +173,11 @@
 "settings.pauseOnBattery.help" = "Automatisch pausieren, um im Akkubetrieb Strom zu sparen";
 "settings.fullScreenOverlay" = "Vollbild-Overlay";
 "settings.fullScreenOverlay.help" = "Effekte auf Dock und Menüleiste ausdehnen";
-"settings.shortcut" = "Tastenkürzel";
+"settings.shortcut.toggle" = "Tastenkürzel: Ein/Aus";
 "settings.shortcut.help" = "Globales Tastenkürzel zum Ein-/Ausschalten von Dorso. Klicken Sie auf das Feld und drücken Sie die gewünschte Tastenkombination.";
 "settings.shortcut.press" = "Drücken...";
+"settings.shortcut.recalibrate" = "Tastenkürzel: Neu kalibrieren";
+"settings.shortcut.recalibrate.help" = "Globales Tastenkürzel zum Starten der Neukalibrierung. Klicken Sie auf das Feld und drücken Sie die gewünschte Tastenkombination.";
 "settings.compatibilityMode" = "Kompatibilitätsmodus";
 "settings.compatibilityMode.help" = "Aktivieren, wenn die Unschärfe nicht erscheint";
 "settings.viewOnGitHub" = "Auf GitHub ansehen";

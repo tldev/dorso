@@ -51,9 +51,18 @@ extension AppDelegate {
         hotkeyManager.configure(
             enabled: toggleShortcutEnabled,
             shortcut: toggleShortcut,
-            onToggle: { [weak self] in
+            onPress: { [weak self] in
                 Task { @MainActor in
                     await self?.toggleEnabled()
+                }
+            }
+        )
+        recalibrateHotkeyManager.configure(
+            enabled: recalibrateShortcutEnabled,
+            shortcut: recalibrateShortcut,
+            onPress: { [weak self] in
+                Task { @MainActor in
+                    self?.recalibrateFromShortcut()
                 }
             }
         )

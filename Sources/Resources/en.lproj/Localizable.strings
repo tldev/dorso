@@ -173,9 +173,11 @@
 "settings.pauseOnBattery.help" = "Auto-pause to save power when on battery";
 "settings.fullScreenOverlay" = "Full screen overlay";
 "settings.fullScreenOverlay.help" = "Extend effects over the dock and menu bar";
-"settings.shortcut" = "Shortcut";
+"settings.shortcut.toggle" = "Toggle shortcut";
 "settings.shortcut.help" = "Global keyboard shortcut to toggle Dorso. Click the field and press your desired key combination.";
 "settings.shortcut.press" = "Press...";
+"settings.shortcut.recalibrate" = "Recalibrate shortcut";
+"settings.shortcut.recalibrate.help" = "Global keyboard shortcut to start recalibration. Click the field and press your desired key combination.";
 "settings.compatibilityMode" = "Compatibility mode";
 "settings.compatibilityMode.help" = "Enable if blur isn't appearing";
 "settings.viewOnGitHub" = "View on GitHub";

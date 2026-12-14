@@ -173,9 +173,11 @@
 "settings.pauseOnBattery.help" = "توقف موقت خودکار برای صرفه‌جویی در مصرف انرژی هنگام استفاده از باتری";
 "settings.fullScreenOverlay" = "پوشش تمام‌صفحه";
 "settings.fullScreenOverlay.help" = "گسترش جلوه‌ها روی Dock و نوار منو";
-"settings.shortcut" = "میانبر";
+"settings.shortcut.toggle" = "میانبر روشن/خاموش";
 "settings.shortcut.help" = "کلید میانبر سراسری برای فعال یا غیرفعال کردن Dorso. روی این قسمت کلیک کنید و کلیدهای ترکیبی موردنظر خود را فشار دهید.";
 "settings.shortcut.press" = "فشار دهید...";
+"settings.shortcut.recalibrate" = "میانبر کالیبراسیون مجدد";
+"settings.shortcut.recalibrate.help" = "کلید میانبر سراسری برای شروع کالیبراسیون مجدد. روی این قسمت کلیک کنید و کلیدهای ترکیبی موردنظر خود را فشار دهید.";
 "settings.compatibilityMode" = "حالت سازگاری";
 "settings.compatibilityMode.help" = "اگر تار شدن صفحه اعمال نمی‌شود، این گزینه را فعال کنید";
 "settings.viewOnGitHub" = "مشاهده در GitHub";

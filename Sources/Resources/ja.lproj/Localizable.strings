@@ -173,9 +173,11 @@
 "settings.pauseOnBattery.help" = "バッテリー駆動中は自動的に一時停止して電力を節約";
 "settings.fullScreenOverlay" = "全画面オーバーレイ";
 "settings.fullScreenOverlay.help" = "Dockとメニューバーにも効果を広げる";
-"settings.shortcut" = "ショートカット";
+"settings.shortcut.toggle" = "オン/オフのショートカット";
 "settings.shortcut.help" = "Dorso の有効/無効を切り替えるグローバルキーボードショートカット。フィールドをクリックして、お好みのキーの組み合わせを押してください。";
 "settings.shortcut.press" = "押す...";
+"settings.shortcut.recalibrate" = "再キャリブレーションのショートカット";
+"settings.shortcut.recalibrate.help" = "再キャリブレーションを開始するグローバルキーボードショートカット。フィールドをクリックして、お好みのキーの組み合わせを押してください。";
 "settings.compatibilityMode" = "互換モード";
 "settings.compatibilityMode.help" = "ぼかしが表示されない場合に有効にしてください";
 "settings.viewOnGitHub" = "GitHub で見る";

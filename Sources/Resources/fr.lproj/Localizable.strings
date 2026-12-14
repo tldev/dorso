@@ -173,9 +173,11 @@
 "settings.pauseOnBattery.help" = "Pause automatique pour économiser l'énergie sur batterie";
 "settings.fullScreenOverlay" = "Superposition plein écran";
 "settings.fullScreenOverlay.help" = "Étendre les effets sur le Dock et la barre des menus";
-"settings.shortcut" = "Raccourci";
+"settings.shortcut.toggle" = "Raccourci activer/désactiver";
 "settings.shortcut.help" = "Raccourci clavier global pour activer/désactiver Dorso. Cliquez sur le champ et appuyez sur la nouvelle combinaison de touches souhaitée.";
 "settings.shortcut.press" = "Appuyez...";
+"settings.shortcut.recalibrate" = "Raccourci pour recalibrer";
+"settings.shortcut.recalibrate.help" = "Raccourci clavier global pour lancer le recalibrage. Cliquez sur le champ et appuyez sur la nouvelle combinaison de touches souhaitée.";
 "settings.compatibilityMode" = "Mode de compatibilité";
 "settings.compatibilityMode.help" = "Activez si le flou n'apparaît pas";
 "settings.viewOnGitHub" = "Voir sur GitHub";

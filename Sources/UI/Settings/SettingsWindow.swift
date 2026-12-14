@@ -32,6 +32,8 @@ struct SettingsView: View {
     #endif
     @State var toggleShortcutEnabled: Bool
     @State var toggleShortcut: KeyboardShortcut
+    @State var recalibrateShortcutEnabled: Bool
+    @State var recalibrateShortcut: KeyboardShortcut
     @State var detectionModeSlider: Double
     @State var airPodsAvailable: Bool
     @State var airPodsConnected: Bool
@@ -118,6 +120,8 @@ struct SettingsView: View {
         #endif
         _toggleShortcutEnabled = State(initialValue: appDelegate.toggleShortcutEnabled)
         _toggleShortcut = State(initialValue: appDelegate.toggleShortcut)
+        _recalibrateShortcutEnabled = State(initialValue: appDelegate.recalibrateShortcutEnabled)
+        _recalibrateShortcut = State(initialValue: appDelegate.recalibrateShortcut)
         _detectionModeSlider = State(initialValue: Double(detectionModes.firstIndex(of: profileDetectionMode) ?? 0))
         _airPodsAvailable = State(initialValue: appDelegate.airPodsDetector.isAvailable)
         let needsAirPods =

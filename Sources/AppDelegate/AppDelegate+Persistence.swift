@@ -8,6 +8,9 @@ extension AppDelegate {
         hotkeyManager.isEnabled = toggleShortcutEnabled
         hotkeyManager.shortcut = toggleShortcut
         menuBarManager.updateShortcut(enabled: toggleShortcutEnabled, shortcut: toggleShortcut)
+        recalibrateHotkeyManager.isEnabled = recalibrateShortcutEnabled
+        recalibrateHotkeyManager.shortcut = recalibrateShortcut
+        menuBarManager.updateRecalibrateShortcut(enabled: recalibrateShortcutEnabled, shortcut: recalibrateShortcut)
     }
 
     // MARK: - Persistence
@@ -24,6 +27,10 @@ extension AppDelegate {
         defaults.set(toggleShortcutEnabled, forKey: SettingsKeys.toggleShortcutEnabled)
         defaults.set(Int(toggleShortcut.keyCode), forKey: SettingsKeys.toggleShortcutKeyCode)
         defaults.set(Int(toggleShortcut.modifiers.rawValue), forKey: SettingsKeys.toggleShortcutModifiers)
+        defaults.set(recalibrateShortcutEnabled, forKey: SettingsKeys.recalibrateShortcutEnabled)
+        defaults.set(Int(recalibrateShortcut.keyCode), forKey: SettingsKeys.recalibrateShortcutKeyCode)
+        defaults.set(
+            Int(recalibrateShortcut.modifiers.rawValue), forKey: SettingsKeys.recalibrateShortcutModifiers)
         if let cameraID = selectedCameraID {
             defaults.set(cameraID, forKey: SettingsKeys.lastCameraID)
         }
@@ -89,6 +96,15 @@ extension AppDelegate {
             let modifiers = NSEvent.ModifierFlags(
                 rawValue: UInt(defaults.integer(forKey: SettingsKeys.toggleShortcutModifiers)))
             toggleShortcut = KeyboardShortcut(keyCode: keyCode, modifiers: modifiers)
+        }
+        if defaults.object(forKey: SettingsKeys.recalibrateShortcutEnabled) != nil {
+            recalibrateShortcutEnabled = defaults.bool(forKey: SettingsKeys.recalibrateShortcutEnabled)
+        }
+        if defaults.object(forKey: SettingsKeys.recalibrateShortcutKeyCode) != nil {
+            let keyCode = UInt16(defaults.integer(forKey: SettingsKeys.recalibrateShortcutKeyCode))
+            let modifiers = NSEvent.ModifierFlags(
+                rawValue: UInt(defaults.integer(forKey: SettingsKeys.recalibrateShortcutModifiers)))
+            recalibrateShortcut = KeyboardShortcut(keyCode: keyCode, modifiers: modifiers)
         }
     }
 

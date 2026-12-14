@@ -153,7 +153,8 @@ public class AppDelegate: NSObject, NSApplicationDelegate {
     let cameraObserver = CameraObserver()
     let screenLockObserver = ScreenLockObserver()
     let powerSourceObserver = PowerSourceObserver()
-    let hotkeyManager = HotkeyManager()
+    let hotkeyManager = HotkeyManager(id: 1)
+    let recalibrateHotkeyManager = HotkeyManager(id: 2)
 
     /// Ends a timed pause. A wall-clock deadline so a pause that elapses
     /// while the Mac sleeps ends on wake, not after further awake time.
@@ -199,6 +200,8 @@ public class AppDelegate: NSObject, NSApplicationDelegate {
     // Global keyboard shortcut
     var toggleShortcutEnabled = true
     var toggleShortcut = KeyboardShortcut.defaultShortcut
+    var recalibrateShortcutEnabled = true
+    var recalibrateShortcut = KeyboardShortcut.defaultRecalibrateShortcut
 
     // Frame throttling
     var frameInterval: TimeInterval {

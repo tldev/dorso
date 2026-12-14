@@ -103,8 +103,8 @@ extension AppDelegate {
         }
     }
 
-    func syncUIToState() {
-        let uiState = PostureUIState.derive(
+    var currentUIState: PostureUIState {
+        PostureUIState.derive(
             from: trackingStore.withState { $0.effectiveAppState },
             isCalibrated: isCalibrated,
             isCurrentlyAway: isCurrentlyAway,
@@ -112,6 +112,10 @@ extension AppDelegate {
             trackingSource: activeTrackingSource,
             isOnFallback: trackingStore.withState { $0.isOnFallback }
         )
+    }
+
+    func syncUIToState() {
+        let uiState = currentUIState
 
         menuBarManager.updateStatus(text: uiState.statusText, icon: uiState.icon.menuBarIcon)
         menuBarManager.updateEnabledState(uiState.isEnabled)

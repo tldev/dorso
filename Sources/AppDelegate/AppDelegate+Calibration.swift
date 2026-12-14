@@ -11,6 +11,12 @@ extension AppDelegate {
         startCalibration(for: activeTrackingSource)
     }
 
+    /// The global shortcut can fire while the Recalibrate menu item is disabled.
+    func recalibrateFromShortcut() {
+        guard currentUIState.canRecalibrate else { return }
+        startCalibration()
+    }
+
     /// Starts calibration for `source`: requests authorization, then starts
     /// the detector and shows the calibration window.
     func startCalibration(for source: TrackingSource) {

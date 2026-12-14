@@ -3,7 +3,10 @@ import SwiftUI
 
 // MARK: - Compact Shortcut Recorder
 
+/// A `GridRow`: place inside a `Grid` so the recorder chips of several rows line up.
 struct CompactShortcutRecorder: View {
+    let title: String
+    let helpText: String
     @Binding var shortcut: KeyboardShortcut
     @Binding var isEnabled: Bool
     var onShortcutChange: () -> Void
@@ -12,17 +15,19 @@ struct CompactShortcutRecorder: View {
     @State private var localMonitor: Any?
 
     var body: some View {
-        HStack(spacing: 6) {
+        GridRow {
             BrandSwitch(isOn: $isEnabled)
-                .frame(width: 32, alignment: .leading)
+                .frame(width: 32, height: 22, alignment: .leading)
                 .onChange(of: isEnabled) { _ in
                     onShortcutChange()
                 }
 
-            Text(L("settings.shortcut"))
-                .font(.system(size: 11))
+            HStack(spacing: 6) {
+                Text(title)
+                    .font(.system(size: 11))
 
-            HelpButton(text: L("settings.shortcut.help"))
+                HelpButton(text: helpText)
+            }
 
             Button(action: {
                 isRecording.toggle()
@@ -51,10 +56,9 @@ struct CompactShortcutRecorder: View {
             .buttonStyle(.plain)
             .disabled(!isEnabled)
             .opacity(isEnabled ? 1.0 : 0.5)
-        }
-        .frame(height: 22)
-        .onDisappear {
-            stopRecording()
+            .onDisappear {
+                stopRecording()
+            }
         }
     }
 

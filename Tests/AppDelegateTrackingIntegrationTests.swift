@@ -776,4 +776,23 @@ final class AppDelegateTrackingIntegrationTests: XCTestCase {
         XCTAssertEqual(retryAlertDecisionCalls, 0)
         XCTAssertEqual(appDelegate.state, .paused(.airPodsRemoved))
     }
+
+    @MainActor
+    func testRecalibrateShortcutDefaultsAndPersists() {
+        let defaults = UserDefaults.makeTestSuite()
+        let appDelegate = AppDelegate(userDefaults: defaults)
+        XCTAssertTrue(appDelegate.recalibrateShortcutEnabled)
+        XCTAssertEqual(appDelegate.recalibrateShortcut, .defaultRecalibrateShortcut)
+
+        let custom = KeyboardShortcut(keyCode: 40, modifiers: [.command, .shift])
+        appDelegate.recalibrateShortcutEnabled = false
+        appDelegate.recalibrateShortcut = custom
+        appDelegate.saveSettings()
+
+        let reloaded = AppDelegate(userDefaults: defaults)
+        reloaded.loadSettings()
+        XCTAssertFalse(reloaded.recalibrateShortcutEnabled)
+        XCTAssertEqual(reloaded.recalibrateShortcut, custom)
+        XCTAssertEqual(reloaded.toggleShortcut, .defaultShortcut)
+    }
 }

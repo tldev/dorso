@@ -6,6 +6,7 @@ extension AppDelegate {
     func setupMenuBar() {
         menuBarManager.setup()
         menuBarManager.updateShortcut(enabled: toggleShortcutEnabled, shortcut: toggleShortcut)
+        menuBarManager.updateRecalibrateShortcut(enabled: recalibrateShortcutEnabled, shortcut: recalibrateShortcut)
         setupTrackingMenuActions()
         setupWindowMenuActions()
     }

@@ -85,7 +85,7 @@ final class MenuBarManager: NSObject, NSMenuDelegate {
 
         // Recalibrate
         recalibrateMenuItem = NSMenuItem(
-            title: L("menu.recalibrate"), action: #selector(handleRecalibrate), keyEquivalent: "r")
+            title: L("menu.recalibrate"), action: #selector(handleRecalibrate), keyEquivalent: "")
         recalibrateMenuItem.target = self
         menu.addItem(recalibrateMenuItem)
 
@@ -209,13 +209,17 @@ final class MenuBarManager: NSObject, NSMenuDelegate {
 
     func updateShortcut(enabled: Bool, shortcut: KeyboardShortcut) {
         guard isSetUp else { return }
-        if enabled {
-            enabledMenuItem.keyEquivalent = shortcut.keyCharacter
-            enabledMenuItem.keyEquivalentModifierMask = shortcut.modifiers
-        } else {
-            enabledMenuItem.keyEquivalent = ""
-            enabledMenuItem.keyEquivalentModifierMask = []
-        }
+        apply(shortcut: enabled ? shortcut : nil, to: enabledMenuItem)
+    }
+
+    func updateRecalibrateShortcut(enabled: Bool, shortcut: KeyboardShortcut) {
+        guard isSetUp else { return }
+        apply(shortcut: enabled ? shortcut : nil, to: recalibrateMenuItem)
+    }
+
+    private func apply(shortcut: KeyboardShortcut?, to item: NSMenuItem) {
+        item.keyEquivalent = shortcut?.keyCharacter ?? ""
+        item.keyEquivalentModifierMask = shortcut?.modifiers ?? []
     }
 
     // MARK: - Actions

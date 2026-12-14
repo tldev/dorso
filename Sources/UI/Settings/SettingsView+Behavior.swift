@@ -147,10 +147,12 @@ extension SettingsView {
                     }
                 }
 
-                // Shortcut row (full width so the recorder chip doesn't
+                // Shortcut rows (full width so the recorder chips don't
                 // disrupt the toggle grid rhythm)
-                HStack(spacing: 0) {
+                Grid(alignment: .leading, horizontalSpacing: 6, verticalSpacing: 6) {
                     CompactShortcutRecorder(
+                        title: L("settings.shortcut.toggle"),
+                        helpText: L("settings.shortcut.help"),
                         shortcut: $toggleShortcut,
                         isEnabled: $toggleShortcutEnabled,
                         onShortcutChange: {
@@ -160,8 +162,21 @@ extension SettingsView {
                             appDelegate.updateGlobalKeyMonitor()
                         }
                     )
-                    .frame(maxWidth: .infinity, alignment: .leading)
+
+                    CompactShortcutRecorder(
+                        title: L("settings.shortcut.recalibrate"),
+                        helpText: L("settings.shortcut.recalibrate.help"),
+                        shortcut: $recalibrateShortcut,
+                        isEnabled: $recalibrateShortcutEnabled,
+                        onShortcutChange: {
+                            appDelegate.recalibrateShortcutEnabled = recalibrateShortcutEnabled
+                            appDelegate.recalibrateShortcut = recalibrateShortcut
+                            appDelegate.saveSettings()
+                            appDelegate.updateGlobalKeyMonitor()
+                        }
+                    )
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
     }

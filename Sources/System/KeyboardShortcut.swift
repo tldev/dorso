@@ -12,6 +12,12 @@ struct KeyboardShortcut: Equatable {
         modifiers: [.control, .option]
     )
 
+    // Default: Ctrl+Option+R
+    static let defaultRecalibrateShortcut = KeyboardShortcut(
+        keyCode: 15,  // 'R' key
+        modifiers: [.control, .option]
+    )
+
     var displayString: String {
         var parts: [String] = []
         if modifiers.contains(.control) { parts.append("⌃") }

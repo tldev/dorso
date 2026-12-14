@@ -173,9 +173,11 @@
 "settings.pauseOnBattery.help" = "Pausar automáticamente para ahorrar energía con batería";
 "settings.fullScreenOverlay" = "Superposición a pantalla completa";
 "settings.fullScreenOverlay.help" = "Extender efectos sobre el Dock y la barra de menús";
-"settings.shortcut" = "Atajo";
+"settings.shortcut.toggle" = "Atajo para activar/desactivar";
 "settings.shortcut.help" = "Atajo de teclado global para activar/desactivar Dorso. Haz clic en el campo y pulsa la combinación de teclas deseada.";
 "settings.shortcut.press" = "Pulsa...";
+"settings.shortcut.recalibrate" = "Atajo para recalibrar";
+"settings.shortcut.recalibrate.help" = "Atajo de teclado global para iniciar la recalibración. Haz clic en el campo y pulsa la combinación de teclas deseada.";
 "settings.compatibilityMode" = "Modo de compatibilidad";
 "settings.compatibilityMode.help" = "Actívalo si el desenfoque no aparece";
 "settings.viewOnGitHub" = "Ver en GitHub";
